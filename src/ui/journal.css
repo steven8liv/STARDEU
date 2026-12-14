@@ -1,0 +1,1214 @@
+.board:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  border-image-source: var(--frame);
+  border-image-slice: 20;
+  border-image-width: calc(5 * var(--u));
+  image-rendering: pixelated;
+}
+.saveInfo button.collapseMenu {
+  height: calc(10 * var(--u));
+  min-height: 30px;
+  aspect-ratio: 1;
+  justify-content: center;
+  background: #e36927;
+  border: 3px solid #632313;
+  box-shadow: inset 0 0 0 3px #fab047;
+}
+.collapseMenu:hover {
+  filter: brightness(1.3);
+}
+.board > .bag {
+  padding-top: var(--u);
+}
+.bagStage .grid {
+  --slot: calc(16 * var(--u));
+  height: calc(53 * var(--u));
+  padding-top: calc(5 * var(--u));
+  grid-template-columns: repeat(12, var(--slot));
+  grid-auto-rows: var(--slot);
+  overflow: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.grid::-webkit-scrollbar {
+  display: none;
+}
+.bagStage .grid .cell:nth-child(n) {
+  margin-bottom: 0;
+  touch-action: pan-x pan-y;
+  outline-offset: calc(-1 * var(--u));
+}
+.bagStage .grid .cell:not(:disabled):hover {
+  background: #ffda88;
+}
+.bagStage .hotkey {
+  top: calc(-4.8 * var(--u));
+  font-size: calc(4 * var(--u));
+}
+.bagStage .rail {
+  padding-top: calc(4 * var(--u));
+  gap: var(--u);
+}
+.board > .summary {
+  grid-template-columns: 16fr 2fr 32fr 2fr 16fr 4fr 34fr 106fr;
+}
+.summary .sideSlots {
+  grid-area: 1/1/2/2;
+  grid-template-rows: repeat(3, 1fr);
+}
+.summary .rightSlots {
+  grid-area: 1/5/2/6;
+}
+.rightSlots:before {
+  content: none;
+}
+.summary .sheet {
+  grid-area: 1/7/2/9;
+  padding-right: 3%;
+}
+.standing .portrait,
+.skillProfile .portrait,
+.personRow .portrait {
+  clip-path: none;
+  box-shadow: inset 0 0 0 var(--u) #722800;
+}
+.standing .portrait:after,
+.skillProfile .portrait:after,
+.personRow .portrait:after {
+  box-shadow:
+    inset 0 0 0 var(--u) #843507,
+    inset calc(2 * var(--u)) calc(2 * var(--u)) #d06919,
+    inset calc(-2 * var(--u)) calc(-2 * var(--u)) #a04211;
+}
+.menu .page {
+  font-size: clamp(17px, calc(5 * var(--u)), 26px);
+  color: #381b19;
+  padding: calc(5 * var(--u));
+  min-height: calc(134 * var(--u));
+}
+.board > .paper.page {
+  background: linear-gradient(#ffcf80, #edab63);
+}
+.page .btn {
+  font-size: clamp(16px, calc(4 * var(--u)), 21px);
+}
+.page .btn,
+.modal .btn {
+  border-radius: 1px;
+}
+.journalFields {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.entryRating,
+.personEditor {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+}
+.personEditor .portrait {
+  aspect-ratio: 2/3;
+  min-height: 0;
+}
+.symbolOptions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(39px, 1fr));
+  gap: 4px;
+}
+.symbolOptions.stars {
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+}
+.symbolOptions button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #efb461;
+  box-shadow: var(--groove);
+  padding: 3px;
+}
+.symbolOptions button[aria-pressed='true'] {
+  background: #ffeaa3;
+  outline: 3px solid #ae3213;
+}
+.garment,
+.preferences button {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5em;
+  border-bottom: var(--u) solid #cf8640;
+  box-shadow: 0 var(--u) #ffebac;
+}
+.garment button:first-child {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  text-align: left;
+  min-height: calc(16 * var(--u));
+}
+.garment .btn {
+  flex: none;
+}
+.emptyLabel {
+  text-align: center;
+  margin-top: 2em;
+  color: #885223;
+}
+.preferences {
+  display: grid;
+}
+.preferences small {
+  margin-left: auto;
+  color: #79401c;
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sectionBack {
+  background: #ffce7c;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.5em 1em;
+  width: 100%;
+  border-bottom: 3px solid #bc7636;
+}
+.counters {
+  margin-bottom: 1em;
+}
+@media (max-width: 700px) {
+  .garments .row {
+    gap: 4px;
+  }
+  .garments .btn {
+    padding: 5px;
+    font-size: 14px;
+  }
+  .garment {
+    padding: 8px 0;
+    gap: 3px;
+  }
+  .garment button:first-child {
+    gap: 3px;
+  }
+  .garment small {
+    font-size: 12px;
+  }
+  .preferences button {
+    padding: 0.4em 0.2em;
+  }
+}
+dialog.timber.modal {
+  border: none;
+  padding: 14px;
+  border-radius: 3px;
+}
+dialog.modal:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-image-source: var(--frame);
+  border-image-slice: 20;
+  border-image-width: 14px;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 4;
+}
+dialog.modal .paper {
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    inset 3px 3px #ffeb9c,
+    inset -3px -3px #cf8044;
+  background: linear-gradient(#ffcf80, #f1b46e);
+}
+dialog.modal header {
+  background: transparent;
+  border-bottom: 3px solid #ba6f31;
+}
+dialog.modal :is(input, textarea, select):not([type='checkbox'], [type='file'], [type='color']) {
+  border-radius: 0;
+  background-color: #ffd897;
+}
+dialog.modal .journalFields + .actions {
+  position: sticky;
+  bottom: -24px;
+  background: #f3b970;
+  padding: 8px 0;
+}
+.scrollMark {
+  position: absolute;
+  right: calc(18 * var(--u));
+  width: var(--u);
+  height: calc(48 * var(--u));
+  bottom: 0;
+  pointer-events: none;
+  background: #df9249;
+}
+.scrollMark:before {
+  content: '';
+  position: absolute;
+  top: calc(var(--progress, 0) * 70%);
+  width: 100%;
+  height: 30%;
+  background: #a3561b;
+}
+@media (max-width: 700px) {
+  .scrollMark {
+    right: calc(15 * var(--u));
+  }
+  .scrollMark:after {
+    content: '';
+    position: absolute;
+    bottom: calc(-2 * var(--u));
+    right: calc((49 - 48 * var(--column, 0)) * var(--u));
+    width: calc(48 * var(--u));
+    height: var(--u);
+    background: #ce7e38;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .creator {
+    width: min(98vw, 540px);
+  }
+}
+
+.collapseMenu {
+  position: relative;
+}
+.summary .sheet {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.summary .sheet > div {
+  max-height: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.summary .sheet .home .quick,
+.summary .sheet .home .fixedValue {
+  white-space: nowrap;
+}
+.summary .sheet > div:has(.quickInput) {
+  overflow: visible;
+}
+.summary .standing,
+.summary .sheet,
+.summary .companion,
+.summary .bioLine {
+  min-width: 0;
+}
+/* One viewport for every section. The rim and the tabs never scroll. */
+:root {
+  font-family:
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Fusion Pixel 12px Monospaced SC',
+    sans-serif;
+  font-weight: 600;
+}
+.world,
+.entry {
+  background: transparent;
+}
+.entry > .valley {
+  z-index: -1;
+}
+.creator input::placeholder {
+  font-size: 0.68em;
+}
+.creator .entryFields label.entryField {
+  grid-template-columns: 28% 63%;
+}
+.wrap {
+  --u: clamp(2.55px, min(0.373vw, 0.58svh), 6px);
+}
+.timber.board {
+  height: calc(145 * var(--u));
+  display: flex;
+  flex-direction: column;
+  background-color: #d56b12;
+}
+.board > .page {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: #964511 #f6c374;
+  overscroll-behavior: contain;
+}
+.board > .bag {
+  min-height: 0;
+  flex: 1;
+  position: relative;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #964511 #f6c374;
+}
+.board > .bag:only-child {
+  flex: 1;
+}
+.board > .summary {
+  flex: none;
+}
+.board > .bag:has(.filterBar) .grid {
+  height: calc(37 * var(--u));
+}
+.board > .bag:has(.filterBar) .scrollMark {
+  height: calc(32 * var(--u));
+}
+.board > .bag:has(.filterBar) .rail {
+  padding-top: 0;
+}
+.board > .bag:has(.filterBar) .bagStage {
+  row-gap: var(--u);
+}
+.bag .pager {
+  font-size: max(13px, calc(3.4 * var(--u)));
+  margin: 0;
+  line-height: 1.35;
+}
+.bag .pager button {
+  min-height: 0;
+}
+.grid .cell strong {
+  font-size: calc(5.7 * var(--u));
+  font-family: 'Fusion Pixel 12px Monospaced SC';
+  color: white;
+  text-shadow:
+    1px 2px #47251b,
+    -1px 1px #47251b;
+}
+.summary .sheet {
+  grid-area: 1/7/3/9;
+  font-size: calc(5.6 * var(--u));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  color: #422113;
+}
+.sheet .lifeDate {
+  color: #794125;
+}
+.summary .sideSlots .cell :is(.glyph, .custom) {
+  width: 69% !important;
+  height: 69% !important;
+}
+.saveInfo {
+  font-size: clamp(12px, 3.6 * var(--u), 19px);
+  gap: calc(2 * var(--u));
+}
+.menuBar {
+  padding-left: calc(7 * var(--u));
+  padding-right: calc(3 * var(--u));
+}
+.headCrop,
+.bust {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  flex: none;
+}
+:is(.headCrop, .bust) .portrait {
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  background: transparent;
+  clip-path: none;
+  box-shadow: none;
+}
+:is(.headCrop, .bust) .portrait:after,
+:is(.headCrop, .bust) .meadow {
+  display: none;
+}
+:is(.headCrop, .bust) .portrait .doll {
+  width: 112%;
+  height: auto;
+  top: -9%;
+  bottom: auto;
+  animation: none;
+}
+.bust {
+  width: 36%;
+  height: 82%;
+  align-self: end;
+}
+.bust .portrait .doll {
+  width: 100%;
+  top: 0;
+}
+.emblem {
+  width: 100%;
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+}
+.woodAdd {
+  width: calc(14 * var(--u));
+  min-width: 36px;
+  aspect-ratio: 1;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.woodAdd:hover .emblem {
+  filter: brightness(1.3);
+}
+.preferences {
+  min-height: 100%;
+}
+.preferences button:hover,
+.garment:hover,
+.skillRow:hover,
+.personRow:hover,
+.recordList button:hover {
+  background: #ffdf865b;
+}
+.checkBox {
+  display: block;
+  width: 1.2em;
+  aspect-ratio: 1;
+  background: #ffce80;
+  box-shadow:
+    inset 0 0 0 0.14em #542517,
+    inset 0.26em 0.3em #d78c51;
+  position: relative;
+}
+.checkBox.checked:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #70bc26;
+  clip-path: polygon(
+    12% 45%,
+    29% 45%,
+    29% 57%,
+    42% 57%,
+    42% 46%,
+    54% 46%,
+    54% 33%,
+    66% 33%,
+    66% 19%,
+    89% 19%,
+    89% 40%,
+    77% 40%,
+    77% 53%,
+    65% 53%,
+    65% 66%,
+    53% 66%,
+    53% 80%,
+    34% 80%,
+    34% 69%,
+    22% 69%,
+    22% 61%,
+    12% 61%
+  );
+}
+.menu .page:has(.dresser) {
+  overflow: visible;
+}
+.dresser,
+.garments,
+.records,
+.awardsPage,
+.socialPage {
+  height: 100%;
+  min-height: 0;
+}
+.dresserTabs {
+  position: absolute;
+  right: calc(100% - var(--u));
+  height: min(93%, calc(102 * var(--u)));
+  top: 3.5%;
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  width: calc(15 * var(--u));
+}
+.dresserTabs button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    inset var(--u) var(--u) #ffbb44,
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) #d57915;
+  border: var(--u) solid #6f2e12;
+  background: #efac53;
+  min-height: 0;
+}
+.dresserTabs button[aria-pressed='true'] {
+  background: #ffda8c;
+  margin-left: calc(-1 * var(--u));
+  border-right: 0;
+  z-index: 2;
+}
+.dresserTabs .glyph,
+.dresserTabs .emblem {
+  width: calc(10 * var(--u)) !important;
+  height: calc(10 * var(--u)) !important;
+}
+.garments {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.garmentList,
+.recordList,
+.powerShelf,
+.socialRows,
+.skills {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #a5591e #ffd093;
+}
+.garment small,
+.personRow small,
+.recordList small {
+  display: block;
+  color: #8c481d;
+  font-size: 0.77em;
+}
+.records,
+.socialPage {
+  position: relative;
+  padding-bottom: calc(15 * var(--u));
+}
+.recordList,
+.powerShelf,
+.socialRows {
+  height: 100%;
+}
+.powerShelf {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-content: start;
+  gap: calc(3 * var(--u));
+}
+.powerShelf button {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.25em;
+}
+.powerShelf .emblem {
+  width: 83%;
+}
+.powerShelf span {
+  font-size: 0.66em;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.recordList button {
+  display: flex;
+  gap: 1em;
+  text-align: left;
+  width: 100%;
+  align-items: center;
+  padding: 0.4em;
+  border-bottom: var(--u) solid #c9853a;
+}
+.recordList button > small {
+  margin-left: auto;
+}
+.recordList .emblem {
+  width: calc(15 * var(--u));
+}
+.records .expired {
+  color: #ae2416;
+}
+.badges {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: calc(4 * var(--u));
+  height: 83%;
+  align-content: center;
+  row-gap: calc(11 * var(--u));
+  padding-inline: 1%;
+}
+.badges button {
+  aspect-ratio: 1;
+  position: relative;
+  min-width: 0;
+}
+.badges button i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #c67f43;
+  clip-path: polygon(
+    44% 0,
+    56% 0,
+    56% 6%,
+    63% 6%,
+    63% 19%,
+    69% 19%,
+    69% 31%,
+    100% 31%,
+    100% 44%,
+    94% 44%,
+    94% 50%,
+    88% 50%,
+    88% 56%,
+    81% 56%,
+    81% 75%,
+    88% 75%,
+    88% 94%,
+    75% 94%,
+    75% 88%,
+    69% 88%,
+    69% 81%,
+    56% 81%,
+    56% 75%,
+    44% 75%,
+    44% 81%,
+    31% 81%,
+    31% 88%,
+    25% 88%,
+    25% 94%,
+    12% 94%,
+    12% 75%,
+    19% 75%,
+    19% 56%,
+    12% 56%,
+    12% 50%,
+    6% 50%,
+    6% 44%,
+    0 44%,
+    0 31%,
+    31% 31%,
+    31% 19%,
+    37% 19%,
+    37% 6%,
+    44% 6%
+  );
+}
+.badges button {
+  filter: drop-shadow(0 var(--u) #ffdb88);
+}
+.badges button:enabled:hover {
+  filter: drop-shadow(0 var(--u) #ffefae) brightness(1.16);
+}
+.badges button:not(.granted) canvas {
+  filter: sepia(1) saturate(0.65);
+  opacity: 0.62;
+}
+.badges span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.63em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 122%;
+  padding-top: 0.35em;
+}
+.skillPage {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 31%;
+  row-gap: 3%;
+}
+.skillProfile {
+  text-align: center;
+  overflow: hidden;
+}
+.skillProfile .portrait {
+  width: 66%;
+  min-height: 0;
+  aspect-ratio: 2/3;
+  margin: 1% auto 0.3em;
+}
+.skillRow {
+  display: grid;
+  grid-template-columns: 19% 8% 63% 10%;
+  align-items: center;
+  text-align: right;
+  width: 100%;
+  min-height: calc(15 * var(--u));
+}
+.skillRow > .glyph {
+  width: 70% !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.skillRow b,
+.masteryBar b {
+  font: bold calc(7.4 * var(--u))/1 'Fusion Pixel 12px Monospaced SC';
+  color: #754425;
+  text-align: center;
+  text-shadow:
+    0.06em 0.07em #441f16,
+    -0.04em -0.04em #502518;
+}
+.skillMeter {
+  display: grid;
+  grid-template-columns: repeat(4, 8fr) 14fr repeat(4, 8fr) 14fr;
+  gap: 1%;
+  aspect-ratio: 10.1;
+  width: 100%;
+}
+.skillMeter i {
+  display: block;
+  height: 100%;
+  background: #cb883c;
+  box-shadow:
+    inset 0.14em 0.14em #9e5726,
+    inset -0.14em -0.14em #a36328,
+    inset 0.28em 0.28em #e6a450;
+  clip-path: polygon(
+    12% 0,
+    88% 0,
+    88% 10%,
+    100% 10%,
+    100% 90%,
+    88% 90%,
+    88% 100%,
+    12% 100%,
+    12% 90%,
+    0 90%,
+    0 10%,
+    12% 10%
+  );
+}
+.skillMeter .filled i {
+  background: #eb2864;
+  box-shadow:
+    inset 0.14em 0.14em #74102c,
+    inset -0.14em -0.14em #951a4a,
+    inset 0.28em 0.28em #ff7482;
+}
+.skillMeter .milestone.filled i {
+  background: #ffb825;
+  box-shadow:
+    inset 0.14em 0.14em #972c15,
+    inset -0.14em -0.14em #be4711,
+    inset 0.28em 0.28em #ffe578;
+}
+.entryRating {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+}
+.entryRating button {
+  min-height: 30px;
+}
+.masteryFoot {
+  position: relative;
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 22% 1fr 10% 12%;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+}
+.spiritTile {
+  height: 100%;
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  background: #d99451;
+  box-shadow:
+    inset var(--u) var(--u) #b77533,
+    var(--u) var(--u) #ffdd8b;
+}
+.spiritTile .emblem {
+  width: 51%;
+}
+.masteryBar {
+  display: flex;
+  align-items: center;
+  gap: 0.42em;
+  grid-column: 2/-1;
+  margin-left: 5%;
+  font-size: 0.95em;
+}
+.masteryBar .emblem {
+  width: 10%;
+}
+.masteryBar div {
+  flex: 1;
+  height: calc(7 * var(--u));
+  background: #285644;
+  border: var(--u) solid #592b17;
+  box-shadow: inset var(--u) var(--u) #133826;
+}
+.masteryBar i {
+  display: block;
+  height: 100%;
+  background: #048e73;
+  box-shadow:
+    inset var(--u) var(--u) #1bd9ac,
+    inset 0 calc(-1 * var(--u)) #045341;
+}
+.houseRank {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-left: 10%;
+}
+.houseRank .emblem,
+.masteryFoot .woodAdd {
+  width: calc(12 * var(--u));
+}
+.masteryFoot .woodAdd {
+  position: static;
+  justify-self: center;
+}
+.masteryFoot .tree {
+  width: 80%;
+  align-self: end;
+  opacity: 0.32;
+  filter: sepia(0.9);
+  justify-self: end;
+}
+.personRow {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 29% 44% 15% 12%;
+  height: calc(24 * var(--u));
+  border-bottom: 0.14em solid #aa5c28;
+}
+.personRow > * {
+  min-width: 0;
+  min-height: 0;
+}
+.personRow > * + * {
+  border-left: 0.14em solid #aa5c28;
+}
+.nameCell {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 0.45em;
+}
+.nameCell > span:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hearts {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+}
+.hearts .empty {
+  filter: grayscale(0.9);
+  opacity: 0.44;
+}
+.friendPoints {
+  padding: 0 0.6em;
+}
+.socialCheck {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+.socialCheck > .emblem {
+  width: calc(10 * var(--u));
+}
+.socialCheck > div {
+  display: flex;
+}
+.socialCheck button {
+  padding: 0.12em;
+}
+@media (max-width: 700px) {
+  .wrap {
+    --u: min(0.671vw, 4px);
+    width: calc(128 * var(--u));
+    transform: none;
+    margin-left: 10.8vw;
+    margin-right: 3vw;
+  }
+  .timber.board {
+    height: calc(180 * var(--u));
+  }
+  .menuBar {
+    padding: 0;
+  }
+  .menuBar nav {
+    justify-content: center;
+    height: calc(13 * var(--u));
+  }
+  .saveInfo {
+    font-size: 14px;
+  }
+  .menu .page {
+    font-size: 16px;
+    padding: calc(3 * var(--u));
+  }
+  .board > .summary {
+    grid-template-columns: 16fr 2fr 32fr 2fr 16fr 2fr 42fr;
+    grid-template-rows: calc(48 * var(--u)) calc(16 * var(--u)) calc(22 * var(--u));
+    padding-bottom: calc(13 * var(--u));
+  }
+  .summary .sheet {
+    display: contents;
+  }
+  .summary .sheet > div {
+    grid-column: 7;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.3;
+    font-size: clamp(13px, 3.7vw, 17px);
+  }
+  .summary .sheet .quick,
+  .summary .sheet .fixedValue {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .summary .sheet > .home {
+    grid-area: 1/7/2/8;
+  }
+  .summary .sheet > .balance {
+    grid-area: 2/7/3/8;
+    overflow: visible;
+  }
+  .summary .sheet > .valuation {
+    grid-area: 3/1/4/8;
+  }
+  .summary .sheet > .lifeDate {
+    position: absolute;
+    bottom: 4%;
+    width: 100%;
+  }
+  .summary .sheet > .balance {
+    transform: translateY(-100%);
+  }
+  .summary .sheet > .home {
+    transform: translateY(-14%);
+  }
+  .board > .summary {
+    grid-template-rows: calc(48 * var(--u)) calc(16 * var(--u)) calc(19 * var(--u));
+  }
+  .skillPage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 25% 1fr 24%;
+  }
+  .skillProfile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6em;
+  }
+  .skillProfile .portrait {
+    width: calc(23 * var(--u));
+    margin: 0;
+  }
+  .skillRow {
+    grid-template-columns: 20% 10% 58% 12%;
+    min-height: 44px;
+  }
+  .skillRow .glyph {
+    width: 90% !important;
+  }
+  .masteryFoot {
+    grid-template-columns: 21% 1fr 14% 14%;
+  }
+  .spiritTile .emblem {
+    width: 80%;
+  }
+  .personRow {
+    grid-template-columns: 34% 34% 18% 14%;
+    height: calc(25 * var(--u));
+    font-size: 13px;
+  }
+  .personRow .hearts {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .socialCheck button {
+    padding: 2px;
+  }
+  .friendPoints {
+    padding: 3px;
+  }
+  .bust {
+    width: 41%;
+    height: 70%;
+  }
+  .personRow small {
+    font-size: 11px;
+  }
+  .badges {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: calc(9 * var(--u));
+    column-gap: calc(2 * var(--u));
+  }
+  .powerShelf {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .powerShelf span {
+    font-size: 13px;
+  }
+  dialog.modal .journalFields + .actions {
+    bottom: -13px;
+  }
+}
+.bust .portrait .doll {
+  width: 83%;
+  top: -12%;
+}
+.headCrop .portrait .doll {
+  width: 127%;
+  top: -10%;
+}
+.skillMeter i {
+  outline: 1px solid transparent;
+}
+.skillMeter > span,
+.skillMeter > button {
+  filter: drop-shadow(0 2px #ac6c39);
+}
+.skillMeter i,
+.skillMeter .filled i,
+.skillMeter .milestone.filled i {
+  border: 0.11em solid #9e5726;
+}
+.skillMeter .filled i {
+  border-color: #952140;
+}
+.skillMeter .milestone.filled i {
+  border-color: #aa3e18;
+}
+@media (min-width: 701px) and (max-width: 980px) {
+  .saveInfo > span {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .summary .sheet > .lifeDate {
+    left: 0;
+    grid-column: auto;
+  }
+  .bust .portrait .doll {
+    width: 100%;
+    top: -6%;
+  }
+  .friendPoints .emblem {
+    transform: scale(1.35);
+  }
+  .menu .page {
+    padding: calc(3 * var(--u));
+  }
+  .entryRating button {
+    min-height: 32px;
+  }
+  dialog.modal .journalFields + .actions {
+    bottom: -13px;
+  }
+}
+.friendPoints {
+  display: grid;
+  align-items: center;
+}
+.skillName {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 28%;
+  align-items: center;
+  text-align: right;
+}
+.skillName .glyph {
+  width: 68% !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+.skillMeter button:hover,
+.hearts button:hover {
+  filter: brightness(1.23);
+}
+.friendPoints button {
+  min-height: 26px;
+}
+@media (max-width: 700px) {
+  .friendPoints button {
+    min-height: 24px;
+  }
+  .skillName .glyph {
+    width: 92% !important;
+  }
+  .skillMeter button {
+    margin: -7px 0;
+    padding: 7px 0;
+  }
+  .entryRating .skillMeter button {
+    margin: 0;
+    padding: 0;
+  }
+  .summary .sheet > .lifeDate {
+    grid-area: auto;
+    left: 0;
+    right: 0;
+    justify-content: center;
+  }
+}
+@media (max-width: 700px) {
+  .board .filterBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30% 34px 34px;
+    gap: 3px;
+  }
+  .board .filterBar :is(.select, .search) {
+    min-width: 0;
+    width: 100%;
+  }
+  .board .filterBar .search .glyph {
+    display: none;
+  }
+  .board .filterBar .search input,
+  .board .filterBar select {
+    font-size: 14px;
+    min-width: 0;
+    padding: 2px;
+    height: 34px;
+  }
+  .board .filterBar select {
+    padding-right: 16px;
+    text-overflow: ellipsis;
+  }
+  .board .filterBar .btn.square,
+  .board .filterBar .search {
+    min-height: 34px;
+    height: 34px;
+    width: 100%;
+  }
+  .board .filterBar .search input {
+    height: 100%;
+  }
+  .board > .bag:has(.filterBar) .grid {
+    height: calc(37 * var(--u));
+  }
+  .board > .bag:has(.filterBar) .iconButton {
+    width: calc(12 * var(--u));
+  }
+}
+
+@media (max-width: 700px) {
+  .summary .sheet .balance span {
+    display: block;
+    font-size: clamp(12px, 3.3vw, 16px);
+  }
+  .summary .sheet .balance span:first-child {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 701px) and (max-height: 640px) {
+  .saveInfo > span {
+    display: none;
+  }
+}

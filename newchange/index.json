@@ -1,0 +1,173 @@
+{
+  "tileSize": 16,
+  "icons": {
+    "dresser": {
+      "path": "menu/dresser.png",
+      "x": 0,
+      "y": 0,
+      "color": "#cd6924"
+    },
+    "car": {
+      "path": "menu/car.png",
+      "x": 16,
+      "y": 0,
+      "color": "#ed3043"
+    },
+    "handbag": {
+      "path": "items/handbag.png",
+      "x": 32,
+      "y": 0,
+      "color": "#c95b2b"
+    },
+    "vegetable": {
+      "path": "items/vegetable.png",
+      "x": 48,
+      "y": 0,
+      "color": "#75bd39"
+    },
+    "top": {
+      "path": "items/top.png",
+      "x": 64,
+      "y": 0,
+      "color": "#1aa59b"
+    },
+    "dress": {
+      "path": "items/dress.png",
+      "x": 80,
+      "y": 0,
+      "color": "#eb3452"
+    },
+    "shirt": {
+      "path": "items/shirt.png",
+      "x": 96,
+      "y": 0,
+      "color": "#508bdd"
+    },
+    "coat": {
+      "path": "items/coat.png",
+      "x": 0,
+      "y": 16,
+      "color": "#eb8b22"
+    },
+    "pants": {
+      "path": "items/pants.png",
+      "x": 16,
+      "y": 16,
+      "color": "#3c62ad"
+    },
+    "shoe": {
+      "path": "items/shoe.png",
+      "x": 32,
+      "y": 16,
+      "color": "#d92c41"
+    },
+    "glasses": {
+      "path": "items/glasses.png",
+      "x": 48,
+      "y": 16,
+      "color": "#e59c24"
+    },
+    "watch": {
+      "path": "items/watch.png",
+      "x": 64,
+      "y": 16,
+      "color": "#ab4d25"
+    },
+    "laptop": {
+      "path": "items/laptop.png",
+      "x": 80,
+      "y": 16,
+      "color": "#399ae5"
+    },
+    "phone": {
+      "path": "items/phone.png",
+      "x": 96,
+      "y": 16,
+      "color": "#6054ae"
+    },
+    "headphones": {
+      "path": "items/headphones.png",
+      "x": 0,
+      "y": 32,
+      "color": "#5e4a91"
+    },
+    "camera": {
+      "path": "items/camera.png",
+      "x": 16,
+      "y": 32,
+      "color": "#ab542c"
+    },
+    "bag": {
+      "path": "items/bag.png",
+      "x": 32,
+      "y": 32,
+      "color": "#6a6598"
+    },
+    "boot": {
+      "path": "items/boot.png",
+      "x": 48,
+      "y": 32,
+      "color": "#a74b28"
+    },
+    "sweater": {
+      "path": "items/sweater.png",
+      "x": 64,
+      "y": 32,
+      "color": "#e78b33"
+    },
+    "skirt": {
+      "path": "items/skirt.png",
+      "x": 80,
+      "y": 32,
+      "color": "#8560ad"
+    },
+    "scarf": {
+      "path": "items/scarf.png",
+      "x": 96,
+      "y": 32,
+      "color": "#d9383d"
+    },
+    "ring": {
+      "path": "items/ring.png",
+      "x": 0,
+      "y": 48,
+      "color": "#5ba3ee"
+    },
+    "book": {
+      "path": "items/book.png",
+      "x": 16,
+      "y": 48,
+      "color": "#237c89"
+    },
+    "apple": {
+      "path": "items/apple.png",
+      "x": 32,
+      "y": 48,
+      "color": "#ef3042"
+    },
+    "cap": {
+      "path": "items/cap.png",
+      "x": 48,
+      "y": 48,
+      "color": "#337abb"
+    },
+    "meal": {
+      "path": "items/meal.png",
+      "x": 64,
+      "y": 48,
+      "color": "#327bc9"
+    },
+    "medicine": {
+      "path": "items/medicine.png",
+      "x": 80,
+      "y": 48,
+      "color": "#d04c47"
+    },
+    "toiletries": {
+      "path": "items/toiletries.png",
+      "x": 96,
+      "y": 48,
+      "color": "#4bb1a4"
+    }
+  }
+}

@@ -1,0 +1,426 @@
+/* A common wooden rim. Only the centers of pre-framed tiles are visible. */
+.menuBar nav {
+  align-items: flex-end;
+  position: relative;
+  z-index: 4;
+}
+.menuBar nav .tab {
+  --p: var(--u);
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  image-rendering: pixelated;
+  width: calc(16 * var(--p));
+  height: calc(16 * var(--p));
+  border: 0;
+  top: 0;
+  box-shadow: none;
+  background: transparent;
+  position: relative;
+}
+.menuBar nav .tab:before {
+  content: '';
+  inset: 0;
+  position: absolute;
+  background: linear-gradient(#e6b06e 0 25%, #ffd284 25%);
+  box-shadow:
+    inset 0 0 0 var(--p) #5b2b2a,
+    inset 0 0 0 calc(2 * var(--p)) #db780d,
+    inset 0 0 0 calc(3 * var(--p)) #b24e05,
+    inset 0 0 0 calc(4 * var(--p)) #e6b06e;
+  clip-path: polygon(
+    0 12.5%,
+    6.25% 12.5%,
+    6.25% 6.25%,
+    12.5% 6.25%,
+    12.5% 0,
+    87.5% 0,
+    87.5% 6.25%,
+    93.75% 6.25%,
+    93.75% 12.5%,
+    100% 12.5%,
+    100% 100%,
+    0 100%
+  );
+}
+.menuBar nav .tab:after {
+  content: none;
+}
+.menuBar nav .tab.selected {
+  z-index: 3;
+  top: calc(1.5 * var(--p));
+}
+.menuBar nav .tab .tabImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(25% 25% 9% 25%);
+  pointer-events: none;
+}
+.menuBar nav .tab :is(.emblem, .tile) {
+  position: absolute;
+  inset: 23% 18% 13%;
+  width: 64%;
+  height: 64%;
+  pointer-events: none;
+}
+.menuBar nav .tab :is(.dresser.emblem, .car.emblem) {
+  /* The full-width silhouettes should sit inside the same rim as the other tabs. */
+  width: 56.25%;
+  height: 56.25%;
+  inset: 27% 21.875% auto;
+}
+.menuBar nav .tab .headCrop {
+  position: absolute;
+  inset: 20% 18% 10%;
+  height: auto;
+  width: auto;
+  align-self: stretch;
+}
+.tab .headCrop .portrait.layered .doll {
+  top: -39%;
+  width: 136%;
+}
+.tabHint {
+  display: none;
+  position: absolute;
+  top: calc(100% + 0.3em);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25em 0.6em;
+  background: #ffd083;
+  color: #502111;
+  border: 3px solid #752f0d;
+  box-shadow:
+    inset 0 0 0 2px #ffeead,
+    0 3px #53181155;
+  font-size: 17px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .tab:hover .tabHint {
+    display: block;
+  }
+}
+.tab:focus-visible .tabHint {
+  display: block;
+}
+.menuBar nav .tab:is(:hover, :focus-visible) {
+  z-index: 9;
+  filter: none;
+  transform: none;
+}
+.woodAdd {
+  background: #ffc671;
+  border: var(--u) solid #85350e;
+  box-shadow:
+    inset var(--u) var(--u) #ffe38b,
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) #dc7823,
+    0 var(--u) #59210d;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.woodAdd .emblem {
+  width: 94%;
+}
+.masteryFoot:has(.supplied) {
+  grid-template-columns: 21% 1fr 10% 16%;
+}
+.emblem.supplied {
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.spiritTile:has(.supplied) {
+  background: none;
+  box-shadow: none;
+  display: flex;
+  align-items: flex-end;
+}
+.spiritTile .supplied {
+  height: 100%;
+  width: 100%;
+  object-position: left bottom;
+}
+.masteryFoot .tree.supplied {
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  filter: none;
+  pointer-events: none;
+  justify-self: end;
+}
+.masteryFoot .house.supplied {
+  width: calc(10 * var(--u));
+}
+.socialCheck .checkBox {
+  image-rendering: pixelated;
+}
+.portrait.layered .doll {
+  height: 76%;
+}
+.makerPortrait .portrait.layered .doll {
+  height: 83%;
+}
+.bust .portrait.layered .doll {
+  top: -29%;
+  height: auto;
+}
+@media (max-width: 700px) {
+  .menuBar nav .tab {
+    --p: calc(0.79 * var(--u));
+  }
+  .masteryFoot:has(.supplied) {
+    grid-template-columns: 25% 1fr 14% 16%;
+  }
+  .masteryBar {
+    font-size: 14px;
+  }
+  .masteryFoot .spiritTile {
+    align-items: center;
+  }
+  .tab:last-child .tabHint {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+}
+.menuBar .tab .headCrop .portrait .doll {
+  height: auto;
+  bottom: auto;
+}
+.cityList {
+  display: grid;
+  gap: calc(3 * var(--u));
+  height: 100%;
+  align-content: start;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.cityRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 25% 6%;
+  align-items: center;
+  gap: 2%;
+  border: var(--u) solid #8d3f13;
+  padding: calc(2 * var(--u));
+  background: #ffcc79;
+  box-shadow:
+    inset var(--u) var(--u) #ffe79f,
+    inset calc(-1 * var(--u)) calc(-1 * var(--u)) #cf7d31;
+}
+.cityArt {
+  width: 100%;
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  background: #e5a262;
+  border: 3px solid #672c12;
+  box-shadow: 0 3px #ffe18d;
+  overflow: hidden;
+}
+.cityRow .cityArt {
+  aspect-ratio: 1.95;
+}
+.cityArt img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  image-rendering: auto;
+}
+.cityRow .cityArt img {
+  object-fit: cover;
+}
+.cityArt .tile {
+  width: 34%;
+  height: auto;
+}
+.cityTitle {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  font-size: 1.35em;
+  color: #451d12;
+  overflow-wrap: anywhere;
+}
+.cityTitle small {
+  font-size: 0.55em;
+  color: #894116;
+  margin-top: 0.55em;
+}
+.cityIntro {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+}
+.cityIntro.expanded {
+  grid-template-columns: 1fr;
+}
+.cityIntro .cityArt:enabled {
+  cursor: zoom-in;
+}
+.cityIntro.expanded .cityArt {
+  cursor: zoom-out;
+}
+.visitFields {
+  display: grid;
+  align-items: end;
+  grid-template-columns: 1fr 1fr minmax(75px, 1fr) auto;
+  gap: 10px;
+}
+.cityDetail .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .cityRow {
+    grid-template-columns: minmax(0, 1fr) 31% 8%;
+  }
+  .cityRow .cityArt {
+    aspect-ratio: 4/3;
+  }
+  .cityIntro {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .cityIntro:not(.expanded) .cityArt {
+    width: 72%;
+    justify-self: center;
+    align-self: center;
+  }
+  .visitFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+}
+/* Use the supplied rim as the template for every local icon, with a clean center. */
+.menuBar nav.suppliedRim .tab:before {
+  box-shadow: none;
+  clip-path: none;
+  image-rendering: pixelated;
+  background:
+    linear-gradient(#ffd284 0 0) center 69% / 51% 54% no-repeat,
+    var(--rim) center / 100% 100% no-repeat;
+}
+.menuBar nav.suppliedRim .tab .tabImage {
+  clip-path: inset(25% 25% 12% 25%);
+}
+.modal .cityDetail footer {
+  margin-top: 0;
+  background: #f8c27e;
+  padding: 10px 0;
+  justify-content: space-between;
+}
+.menuBar nav .tab[data-tab-name='设置'] .tabImage {
+  transform: translateY(4%) scale(0.82);
+}
+.garments .woodAdd {
+  position: relative;
+  flex: none;
+  width: calc(12 * var(--u));
+}
+.cityOpen {
+  display: grid;
+  grid-template-columns: 31% minmax(0, 1fr);
+  gap: 6%;
+  align-items: center;
+  min-width: 0;
+}
+.cityRow {
+  padding: calc(1.2 * var(--u));
+}
+.lastVisit {
+  text-align: right;
+  color: #814627;
+  min-width: 0;
+}
+.lastVisit .quick {
+  min-height: 36px;
+  font-size: 0.92em;
+}
+.lastVisit .quickInput {
+  font-size: 0.92em;
+}
+.jellyQuote {
+  text-align: center;
+  white-space: nowrap;
+  color: #79441e;
+  font-size: calc(5 * var(--u));
+  margin: 0;
+  line-height: 1.5;
+}
+input.quickInput:not([type='color']),
+input.quickInput:focus-visible {
+  border: 3px solid #783215;
+  background: #ffda90;
+  outline: 0;
+  box-shadow:
+    0 2px #532314,
+    inset 0 3px #cd7836,
+    inset 3px 0 #dd9444,
+    inset -3px -3px #ffe39d;
+  padding: 3px 6px;
+  min-height: 34px;
+}
+.calendarInput[aria-invalid='true'] {
+  outline: 2px solid #af351b;
+}
+@media (max-width: 700px) {
+  .cityOpen {
+    grid-template-columns: 45% minmax(0, 1fr);
+    gap: 4%;
+  }
+  .cityTitle {
+    font-size: 1em;
+  }
+  .cityTitle small {
+    font-size: 11px;
+  }
+  .jellyQuote {
+    font-size: min(4vw, 16px);
+  }
+  .jellyQuote span {
+    display: none;
+  }
+  .lastVisit input.quickInput:not([type='color']) {
+    font-size: 14px;
+    padding-inline: 1px;
+  }
+}
+.profileFigure {
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 215px);
+  aspect-ratio: 2/3;
+}
+.profileFigure .portrait {
+  height: 100%;
+}
+.summary .sideSlots .cell .glyph.slotReference {
+  width: 88% !important;
+  height: 88% !important;
+  filter: none;
+  opacity: 0.34;
+}
+.iconGroups {
+  display: flex;
+  gap: 0.55em;
+  flex-wrap: wrap;
+}
+.iconGroups .btn[aria-pressed='true'] {
+  background: #ffdd85;
+  box-shadow: inset 2px 2px #bf671f;
+}
+@media (max-width: 700px) {
+  .profileFigure {
+    width: min(42vw, 145px);
+    margin: auto;
+  }
+  .iconGroups .btn {
+    font-size: 14px;
+    padding: 5px;
+  }
+}
